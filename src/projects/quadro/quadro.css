@@ -89,3 +89,7 @@
 .qd-aviso button { min-height: 2.75rem; padding: .4rem .7rem; border: 0; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
 .qd-aviso button:hover { color: var(--planalto); }
 .qd-aviso :focus-visible { outline-color: var(--planalto); }
+
+/* Ao soltar uma tira, a lista muda de ordem e a ancoragem de rolagem do navegador fazia a
+   página pular por um instante no toque. Vale para o body porque a âncora podia ser a seção de baixo. */
+body { overflow-anchor: none; }

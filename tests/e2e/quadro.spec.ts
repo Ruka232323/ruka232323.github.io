@@ -120,8 +120,16 @@ test('no toque, a alça arrasta e o resto da tira rola a página', async ({ page
   y = await page.evaluate(() => scrollY)
   const a = (await alca(page, PRIMEIRA).boundingBox())!
   const b = (await page.locator('[data-coluna=afazer] li').nth(1).boundingBox())!
+  await page.evaluate(() => {
+    const w = window as unknown as { saltos: number[] }
+    w.saltos = []
+    addEventListener('scroll', () => w.saltos.push(scrollY))
+  })
   await toque(a.x + 20, a.y + 25, b.y + b.height - 6)
   await expect.poll(() => titulos(page, 'A fazer')).toEqual([SEGUNDA, PRIMEIRA, antes[2]])
+  await salvo(page)
+  // Nem um salto passageiro: a página não pode se mexer sob o dedo.
+  expect(await page.evaluate(() => (window as unknown as { saltos: number[] }).saltos)).toEqual([])
   expect(await page.evaluate(() => scrollY)).toBe(y)
 })
 
