@@ -1,0 +1,69 @@
+.ap { --mono: ui-monospace, 'Cascadia Mono', Consolas, Menlo, monospace; }
+.ap code, .ap pre, .ap-editor { font-family: var(--mono); font-size: .9375rem; }
+.ap code { overflow-wrap: anywhere; }
+.ap-estado { min-height: 24rem; display: grid; align-content: center; justify-items: start; gap: .75rem; }
+.ap-estado p { max-width: 55ch; }
+.ap-onde { max-width: 62ch; margin-bottom: 1.75rem; }
+
+.ap-grade { display: grid; gap: 2rem 3rem; }
+.ap-grade > * { min-width: 0; }
+.ap-grade nav ul { list-style: none; padding: 0; border-top: 1px solid var(--linha); }
+.ap-grade nav a { display: block; min-height: 2.75rem; padding: .55rem .75rem; border-bottom: 1px solid var(--linha); color: var(--tinta); text-decoration: none; }
+.ap-grade nav a:hover { background: var(--folha); }
+.ap-grade nav a[aria-current] { background: var(--tinta); color: var(--folha); }
+.ap-grade nav a[aria-current] b { color: inherit; }
+.ap-resumo { display: block; font-weight: 600; }
+.ap-grade nav code { font-size: .875rem; }
+.ap b { font-weight: 700; }
+.ap-m-delete { color: var(--rota); }
+/* No celular, a lista vira duas colunas compactas para a rota escolhida ficar perto. */
+@media (max-width: 55.99rem) and (min-width: 30rem) { .ap-grade nav ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 1rem; } }
+@media (max-width: 55.99rem) { .ap-grade nav a { padding-block: .4rem; } }
+@media (min-width: 56rem) {
+  .ap-grade { grid-template-columns: 19rem minmax(0, 1fr); }
+  .ap-grade nav { position: sticky; top: 1rem; align-self: start; }
+}
+
+.ap-rota { display: grid; gap: 1rem; }
+.ap-rota > * { min-width: 0; }
+.ap-rota h2 { font-size: 1.75rem; scroll-margin-top: 1rem; }
+.ap-rota h2:focus:not(:focus-visible) { outline: none; }
+.ap-rota h3 { font-size: 1.1875rem; }
+.ap-rota > p { max-width: 62ch; }
+.ap-rota form { display: grid; gap: 1.1rem; margin-top: .25rem; justify-items: start; }
+.ap-param, .ap-corpo { width: 100%; max-width: 40rem; }
+.ap-param label, .ap-corpo label { display: block; margin-bottom: .3rem; font-weight: 600; }
+.ap-param label span, .ap-campos dt span { font-weight: 400; font-size: .9375rem; color: var(--tinta-2); }
+.ap-param .campo, .ap-corpo .campo { width: 100%; }
+.ap-param input { font-family: var(--mono); font-size: .9375rem; }
+.ap-param p { margin-top: .3rem; font-size: .9375rem; color: var(--tinta-2); }
+.ap-corpo select { margin-bottom: 1rem; }
+.ap-editor { display: block; line-height: 1.5; resize: vertical; }
+.ap-confirmar { display: flex; flex-wrap: wrap; gap: .75rem; max-width: 40rem; padding: 1rem; background: var(--planalto); }
+.ap-confirmar p { flex: 1 1 100%; overflow-wrap: anywhere; }
+
+.ap-resposta { display: grid; gap: .75rem; margin-top: 1rem; padding-top: 1.25rem; border-top: 1.5px solid var(--tinta); }
+.ap-resposta > * { min-width: 0; }
+.ap-fraco { color: var(--tinta-2); }
+.ap-falha { color: var(--rota-forte); font-weight: 600; }
+.ap-linha { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem; }
+.ap-linha strong { font-size: 2rem; line-height: 1; font-stretch: 112%; font-weight: 650; font-variant-numeric: tabular-nums; }
+.ap-ruim { color: var(--rota); }
+.ap-tempo { margin-left: auto; font-variant-numeric: tabular-nums; }
+.ap-dica button { min-height: 2.75rem; padding: 0 .25rem; border: 0; background: none; color: var(--rota); font-weight: 600; text-decoration: underline; text-underline-offset: .25em; }
+.ap-json { margin: 0; padding: 1rem; background: var(--folha); border: 1px solid var(--linha); line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; }
+.ap-chave { color: var(--tinta); font-weight: 600; }
+.ap-texto { color: var(--rota-forte); }
+.ap-valor { color: #1f5a78; }
+.ap summary { display: list-item; min-height: 2.75rem; padding: .6rem 0; font-weight: 600; cursor: pointer; }
+.ap-doc { display: grid; gap: .75rem; margin-top: 1rem; }
+.ap-doc > * { min-width: 0; }
+.ap-doc details p { margin-bottom: .75rem; max-width: 62ch; }
+.ap dl { margin: 0; }
+.ap dl > div { display: grid; gap: 0 1.25rem; padding: .55rem 0; border-top: 1px solid var(--linha); overflow-wrap: anywhere; }
+.ap-campos dd { display: grid; }
+.ap-tipo { color: var(--tinta-2); }
+.ap-cabs { font-size: .9375rem; }
+.ap-cabs dt, .ap-status dt { font-weight: 600; }
+.ap-status > div { grid-template-columns: 3.5rem 1fr; }
+@media (min-width: 40rem) { .ap-campos > div, .ap-cabs > div { grid-template-columns: 13rem 1fr; } }

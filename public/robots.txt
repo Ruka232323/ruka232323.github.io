@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://dythrax.github.io/sitemap.xml
