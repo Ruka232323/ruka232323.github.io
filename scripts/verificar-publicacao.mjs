@@ -1,4 +1,4 @@
-// Confere um site já publicado: node scripts/verificar-publicacao.mjs https://dythrax.github.io/
+// Confere um site já publicado: node scripts/verificar-publicacao.mjs https://<conta>.github.io/
 // O que se espera (páginas e títulos) vem dos HTML deste repositório.
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
@@ -75,8 +75,10 @@ for (const slug of readdirSync(resolve(raiz, 'projetos'))) {
   const html = `projetos/${slug}/index.html`
   if (existsSync(resolve(raiz, html))) paginas.set(`/projetos/${slug}/`, tituloLocal(html))
 }
-const canonico = /rel="canonical" href="([^"]+)"/.exec(readFileSync(resolve(raiz, 'index.html'), 'utf8'))[1]
+// O endereço oficial é decidido no build; lê-se do próprio site.
+const canonico = /rel="canonical" href="([^"]+)"/.exec((await buscar('/')).corpo.toString('utf8'))?.[1] ?? base.href
 const oficial = new URL(canonico).origin
+conferir(base.hostname === 'localhost' || oficial === base.origin, `endereço oficial ${oficial}, diferente de ${base.origin}`)
 
 const vistos = new Set()
 async function seguir(caminho, vindoDe) {
@@ -92,6 +94,7 @@ async function seguir(caminho, vindoDe) {
 }
 
 const tarefas = [
+  ...readdirSync(resolve(raiz, 'projetos')).map((slug) => seguir(`/capturas/${slug}.webp`, 'página inicial')),
   ...[...paginas].map(async ([caminho, titulo]) => {
     const r = await buscar(caminho)
     if (r.status === 200) {
@@ -121,7 +124,6 @@ const tarefas = [
     const r = await buscar('/sw.js')
     conferir(r.status === 200 && /javascript/.test(r.tipo), `/sw.js: ${situacao(r)}, tipo ${r.tipo || 'ausente'}`)
     conferir(r.corpo.includes('addEventListener'), '/sw.js: conteúdo não parece um Service Worker')
-    if (r.status === 200) await seguir('/sw.js', 'registro da API')
   })(),
   (async () => {
     const r = await buscar('/sitemap.xml')

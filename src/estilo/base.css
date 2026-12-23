@@ -1,0 +1,66 @@
+@import '@fontsource-variable/public-sans/wght.css';
+
+/* Visual sóbrio de software de gestão: branco, cinza-azulado e um único tom de ação. */
+:root {
+  --fundo: #ffffff;
+  --fundo-2: #f4f6f8;
+  --fundo-3: #e9edf0;
+  --tinta: #16222c;
+  --tinta-2: #50606d;
+  --linha: #d8dfe4;
+  --linha-forte: #8595a1;
+  --acao: #0d5c6e;
+  --acao-forte: #08414f;
+  --acao-clara: #e3f0f3;
+  --bom: #1b6e43;   --bom-claro: #e2f3e9;
+  --atencao: #825200; --atencao-claro: #fdf0d3;
+  --mau: #ad231b;   --mau-claro: #fce8e6;
+  /* Séries de gráficos, por esta ordem. */
+  --s1: #0d5c6e; --s2: #c2701c; --s3: #6b5ca5; --s4: #3f8f5b; --s5: #a83e64;
+  --raio: 6px;
+  --larg: 75rem;
+  --borda: clamp(1.25rem, 4vw, 2.5rem);
+  color-scheme: light;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body { margin: 0; background: var(--fundo); color: var(--tinta); font: 400 1.0625rem/1.6 'Public Sans Variable', system-ui, sans-serif; }
+h1, h2, h3, h4, p, ul, ol, dl, dd, figure { margin: 0; }
+h1, h2, h3, h4 { font-weight: 680; line-height: 1.2; letter-spacing: -0.012em; text-wrap: balance; }
+p { text-wrap: pretty; }
+a { color: var(--acao); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--acao-forte); text-decoration-thickness: 2px; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--acao); outline-offset: 2px; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.largura { max-width: calc(var(--larg) + 2 * var(--borda)); margin-inline: auto; padding-inline: var(--borda); }
+
+/* Topo e rodapé */
+.topo { border-bottom: 1px solid var(--linha); }
+.topo > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 2rem; min-height: 4rem; }
+.topo a { display: inline-flex; align-items: center; min-height: 2.75rem; color: var(--tinta); text-decoration: none; }
+.topo a:hover { color: var(--acao); text-decoration: underline; }
+.topo .marca { font-weight: 700; }
+.topo nav { display: flex; flex-wrap: wrap; gap: 0 1.5rem; font-size: 1rem; }
+.rodape { margin-top: 5rem; border-top: 1px solid var(--linha); color: var(--tinta-2); font-size: .9375rem; }
+.rodape > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; padding-block: 1.75rem; }
+
+/* Página de projeto */
+.caso-cab { padding-block: 2.5rem 1.75rem; }
+.caso-cab h1 { font-size: clamp(1.875rem, 4vw, 2.625rem); }
+.caso-cab > p { max-width: 65ch; margin-top: .75rem; color: var(--tinta-2); font-size: 1.1875rem; }
+.caso-demo { background: var(--fundo-2); border-block: 1px solid var(--linha); padding-block: 1.5rem; }
+.caso-demo > div { max-width: 88rem; margin-inline: auto; padding-inline: clamp(.75rem, 2.5vw, 2rem); }
+.caso-ficticio { margin-top: .75rem; color: var(--tinta-2); font-size: .9375rem; }
+.caso-texto { display: grid; gap: 2.5rem; padding-top: 3.5rem; max-width: 46rem; }
+.caso-texto h2 { font-size: 1.5rem; margin-bottom: .6rem; }
+.caso-texto h3 { font-size: 1.0625rem; margin-bottom: .15rem; }
+.caso-texto .decisoes { display: grid; gap: 1.25rem; padding: 0; list-style: none; }
+.caso-seguinte { margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--linha); display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; }
+.caso-seguinte a { display: inline-flex; align-items: center; min-height: 2.75rem; font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}

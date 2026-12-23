@@ -7,22 +7,25 @@
     "node": ">=22.12"
   },
   "dependencies": {
-    "@fontsource-variable/archivo": "^5.3.1",
-    "@hono/service-worker": "^1.0.1",
-    "hono": "^5.0.5",
+    "@duckdb/duckdb-wasm": "^1.33.1-dev57.0",
+    "@electric-sql/pglite": "^0.6.4",
+    "@fontsource-variable/public-sans": "^5.3.1",
+    "@observablehq/plot": "^0.6.19",
+    "@xyflow/react": "^13.1.0",
+    "exceljs": "^4.4.0",
+    "highs": "^1.16.1",
+    "maplibre-gl": "^6.23.1",
+    "pdf-lib": "^1.17.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "three": "^0.188.0",
-    "zod": "^4.6.7"
+    "saxes": "^6.0.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@hono/node-server": "^2.1.13",
     "@playwright/test": "^1.66.1",
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
-    "@types/three": "^0.188.0",
     "@vitejs/plugin-react": "^6.4.0",
     "tsx": "^4.23.16",
     "typescript": "^7.1.2",
@@ -31,13 +34,10 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "npm run build:site && npm run build:sw",
-    "build:site": "vite build",
-    "build:sw": "vite build --config vite.sw.config.ts",
+    "build": "vite build",
     "preview": "vite preview --port 4173 --strictPort",
     "typecheck": "tsc",
     "test": "vitest run",
-    "test:e2e": "playwright test",
-    "api": "tsx server/node.ts"
+    "test:e2e": "playwright test"
   }
 }

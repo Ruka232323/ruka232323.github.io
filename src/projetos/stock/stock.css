@@ -1,0 +1,88 @@
+.stk-corpo { padding-top: .15rem; min-height: 40rem; }
+.stk-espera { display: grid; gap: .75rem; align-content: center; max-width: 28rem; min-height: 30rem; margin-inline: auto; }
+.stk-vista { display: grid; gap: .75rem; padding-top: .75rem; }
+.stk-vista > * { min-width: 0; }
+.stk-vista .indicadores > div { padding-block: .4rem; }
+.stk-vista .indicadores dd { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 .5rem; line-height: 1.35; }
+.stk-suave { color: var(--tinta-2); font-size: .875rem; }
+.stk-acoes, .stk-linha, .stk-linha > div { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.stk-linha { justify-content: space-between; }
+.stk-deslize { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .6rem; font-weight: 600; }
+.stk-deslize b { min-width: 3.9rem; font-variant-numeric: tabular-nums; }
+.stk-deslize input { width: 11rem; min-height: 2.5rem; accent-color: var(--acao); }
+.stk-nivel b { min-width: 2.8rem; }
+.stk-dividido { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.18fr); gap: 1rem; align-items: start; }
+.stk-lista { display: grid; gap: .6rem; min-width: 0; }
+.stk-filtros { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) minmax(0, 1fr); gap: .5rem; }
+.stk-tabela { max-height: 42rem; }
+.stk-tabela tbody tr { cursor: pointer; }
+.stk-tabela th, .stk-tabela td { padding: .45rem .6rem; }
+.app .tabela small { display: block; font-weight: 400; color: var(--tinta-2); font-size: .875rem; }
+.stk-vista tbody th { font-weight: 400; }
+.stk-abrir { padding: 0; border: 0; background: none; color: var(--acao); font-weight: 600; text-align: left; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+.stk-voltar { display: none; }
+.stk-detalhe { min-width: 0; border: 1px solid var(--linha); border-radius: var(--raio); }
+.stk-detalhe:focus { outline: none; }
+.stk-ficha > header { padding: .7rem .9rem .3rem; display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .75rem; }
+.stk-ficha > header p { flex-basis: 100%; margin-top: .2rem; }
+.stk-zona { padding: .3rem .9rem .4rem; transition: opacity .15s; }
+.stk-zona[aria-busy=true] { opacity: .55; }
+.stk-legenda { display: flex; flex-wrap: wrap; gap: .2rem 1.1rem; color: var(--tinta-2); font-size: .875rem; }
+.stk-legenda span { display: inline-flex; align-items: center; gap: .4rem; }
+.stk-legenda i { width: 1.1rem; height: 2px; }
+.stk-legenda .faixa { height: .7rem; background: color-mix(in srgb, var(--s2) 20%, transparent); }
+.stk-legenda .promo { width: .7rem; height: .6rem; background: var(--tinta); clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+.stk-legenda .rutura { width: .6rem; height: .6rem; background: var(--tinta); }
+.stk-grafico { position: relative; min-height: 230px; margin-top: .25rem; touch-action: pan-y; cursor: crosshair; }
+.stk-grafico svg { display: block; max-width: 100%; }
+.stk-mira { position: absolute; width: 1px; background: var(--linha-forte); pointer-events: none; }
+.stk-dica { position: absolute; top: .4rem; display: grid; padding: .35rem .6rem; border: 1px solid var(--linha-forte); border-radius: 4px; background: var(--fundo); font-size: .875rem; pointer-events: none; white-space: nowrap; }
+.stk-dica span { color: var(--tinta-2); }
+.stk-controlos { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
+.stk-periodo { display: flex; align-items: center; gap: .5rem; margin-left: auto; white-space: nowrap; font-weight: 600; }
+.stk-periodo select { width: auto; }
+.stk-conteudo { display: grid; gap: .75rem; padding: .8rem .9rem 1rem; }
+.stk-conteudo > * { min-width: 0; }
+.stk-contas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .6rem 1rem; }
+.stk-contas dt { color: var(--tinta-2); font-size: .875rem; }
+.stk-contas dd { font-weight: 680; font-size: 1.0625rem; }
+.stk-sim { display: grid; gap: .5rem; min-height: 6.5rem; align-content: start; }
+.stk-conteudo summary { min-height: 2.5rem; display: inline-flex; align-items: center; cursor: pointer; color: var(--acao); font-weight: 600; }
+.stk-valores { max-height: 20rem; }
+.stk-evento { display: grid; grid-template-columns: 1.1fr 1.1fr .8fr auto; gap: .6rem; align-items: end; }
+.stk-eventos { display: grid; padding: 0; margin: 0; list-style: none; }
+.stk-eventos li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--linha); }
+.stk-propostas, .stk-classes, .stk-importar { display: grid; gap: 1rem; }
+.stk-propostas > *, .stk-classes > * { min-width: 0; }
+.stk-propostas section { display: grid; gap: .6rem; padding-top: 1rem; border-top: 1px solid var(--linha); }
+.stk-propostas section > * { min-width: 0; }
+.stk-propostas td { vertical-align: middle; }
+.stk-propostas .tabela { table-layout: fixed; min-width: 46rem; }
+.stk-propostas th:first-child { width: 34%; }
+.stk-qtd { width: 6.5rem; text-align: right; }
+.stk-classes > p { max-width: 75ch; }
+.stk-importar { justify-items: start; }
+.stk-importar .campo { width: 100%; }
+@media (max-width: 62rem) {
+  .stk-dividido { grid-template-columns: minmax(0, 1fr); }
+  .stk-dividido[data-detalhe=false] .stk-detalhe, .stk-dividido[data-detalhe=true] .stk-lista { display: none; }
+  .stk-voltar { display: inline-flex; margin: .6rem .9rem 0; }
+  .stk-tabela { max-height: none; }
+}
+@media (max-width: 34rem) {
+  .stk-vista .indicadores { grid-template-columns: 1fr 1fr; }
+  .stk-vista .indicadores > div:last-child { grid-column: 1 / -1; }
+  .stk-propostas .tabela { min-width: 0; }
+  .stk-propostas th:first-child { width: 35%; }
+  .stk-propostas th:nth-child(4) { width: 34%; }
+  .stk-propostas tr > :is(:nth-child(2), :nth-child(3), :nth-child(5)) { display: none; }
+  .stk-propostas tr > * { padding-inline: .5rem; }
+  .stk-qtd { width: 100%; }
+  .stk-filtros { grid-template-columns: 1fr 1fr; }
+  .stk-filtros input { grid-column: 1 / -1; }
+  .stk-contas, .stk-evento { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .stk-periodo { margin-left: 0; }
+  .stk-deslize input { width: 100%; }
+  .stk-deslize { width: 100%; }
+}
+@media (pointer: coarse) { .stk-abrir, .stk-deslize input, .stk-conteudo summary { min-height: 2.75rem; } }

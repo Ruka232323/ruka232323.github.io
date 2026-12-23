@@ -1,0 +1,97 @@
+.excel-pilha { display: grid; gap: 1rem; min-width: 0; }
+.excel-pilha > * { min-width: 0; }
+.excel-nome { display: grid; min-width: 0; overflow-wrap: anywhere; }
+.excel-nome span { color: var(--tinta-2); }
+.excel-abrir { position: relative; }
+.excel-abrir input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
+.excel-abrir:focus-within { outline: 3px solid var(--acao); outline-offset: 2px; }
+.excel-erro { margin: 1rem 1rem 0; }
+.excel-arranque { min-height: 36rem; display: grid; place-content: center; }
+.excel-conta { margin-left: .5rem; padding: .05rem .45rem; border-radius: 4px; background: var(--fundo-3); font-size: .8125rem; font-variant-numeric: tabular-nums; color: var(--tinta); }
+.excel-fim { display: flex; justify-content: flex-end; }
+
+.excel-largar { display: grid; gap: .6rem; padding: 1.25rem; border: 2px dashed var(--linha-forte); border-radius: var(--raio); }
+.excel-largar.sobre { border-color: var(--acao); background: var(--acao-clara); }
+.excel-largar p + p { color: var(--tinta-2); }
+.excel-largar div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.excel-leitura { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: .6rem 1rem; }
+.excel-leitura .campo { flex: 0 1 15rem; }
+.excel-previa td { white-space: nowrap; }
+.excel-previa [aria-selected='true'] > * { font-weight: 650; }
+
+.excel-tipo { min-width: 9.5rem; }
+.excel td small { display: block; color: var(--tinta-2); margin-top: .2rem; }
+.excel-exemplos span { display: block; white-space: pre; overflow: hidden; text-overflow: ellipsis; max-width: 15rem; color: var(--tinta-2); }
+.excel-problemas { padding: 0; list-style: none; white-space: nowrap; }
+
+.excel-dois { display: grid; grid-template-columns: 19rem minmax(0, 1fr); gap: 1rem; align-items: start; }
+.excel-regras, .excel-grupos { margin: 0; padding: 0; list-style: none; border: 1px solid var(--linha); border-radius: var(--raio); overflow: hidden; }
+.excel-regras li { display: flex; align-items: stretch; border-bottom: 1px solid var(--linha); }
+.excel-regras li:last-child, .excel-grupos li:last-child { border-bottom: 0; }
+.excel-regras li.atual { background: var(--acao-clara); box-shadow: inset 3px 0 var(--acao); }
+.excel-ligar { display: grid; place-items: center; width: 2.75rem; cursor: pointer; }
+.excel input[type='checkbox'], .excel input[type='radio'] { width: 1.1rem; height: 1.1rem; margin: 0; accent-color: var(--acao); flex: none; }
+.excel-regras button { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: .75rem; min-height: 2.75rem; padding: .3rem .8rem .3rem 0; border: 0; background: none; text-align: left; font-weight: 550; }
+.excel-regras .sem button { padding-left: .9rem; }
+.excel-regras .n { font-variant-numeric: tabular-nums; color: var(--tinta-2); font-weight: 400; }
+.excel-regras button:hover, .excel-grupos button:hover { color: var(--acao-forte); }
+.excel-regras button:focus-visible, .excel-grupos button:focus-visible { outline-offset: -3px; }
+.excel-detalhe { display: grid; gap: .75rem; min-width: 0; }
+.excel-cab-regra { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: .6rem 1.5rem; }
+.excel-cab-regra > :first-child { flex: 1 1 18rem; }
+.excel-cab-regra p { color: var(--tinta-2); margin-top: .15rem; }
+.excel-cab-regra p strong { color: var(--tinta); }
+.excel-lista { max-height: 27rem; }
+.excel-lista td { vertical-align: middle; }
+.excel-lista td .bt { min-height: 1.75rem; padding-block: 0; }
+.excel-antes { color: var(--tinta-2); }
+.excel-depois { font-weight: 600; }
+.excel-genero { display: inline !important; font-weight: 400; }
+.excel-vazio { color: var(--tinta-2); font-style: italic; font-weight: 400; }
+.excel-espacos { white-space: pre-wrap; }
+.excel-espacos mark { background: var(--atencao-claro); color: var(--atencao); font-weight: 700; }
+.excel-desfeita > td { background: var(--fundo-2); }
+.excel-desfeita .excel-depois { font-weight: 400; color: var(--tinta-2); }
+.excel-paginas { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; font-variant-numeric: tabular-nums; }
+.excel-editar { display: flex; gap: .5rem; min-width: 15rem; }
+.excel-lista .excel-editar .bt { min-height: 2.5rem; }
+
+.excel-lado { display: grid; gap: .6rem; min-width: 0; }
+.excel-grupos { max-height: 34rem; overflow-y: auto; }
+.excel-grupos li { border-bottom: 1px solid var(--linha); }
+.excel-grupos button { display: grid; grid-template-columns: 1fr auto; gap: 0 .5rem; align-items: center; width: 100%; min-height: 2.75rem; padding: .5rem .8rem; border: 0; background: none; text-align: left; }
+.excel-grupos strong { grid-column: 1 / -1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.excel-grupos button > span:not(.etiqueta) { color: var(--tinta-2); }
+.excel-grupos [aria-current] { background: var(--acao-clara); box-shadow: inset 3px 0 var(--acao); }
+.excel-decidir { display: flex; flex-wrap: wrap; gap: .5rem; }
+.excel-fichas tbody th { font-weight: 600; white-space: nowrap; }
+.excel-fichas label { display: flex; align-items: flex-start; gap: .5rem; cursor: pointer; }
+.excel-fichas label input { margin-top: .15rem !important; }
+.excel-fichas .excel-incluir { display: inline-flex; margin-left: .75rem; font-weight: 400; }
+.excel-fichas .excel-fica { background: var(--acao-clara); }
+.excel-fichas .excel-fora { color: var(--tinta-2); text-decoration: line-through; }
+.excel-porque ul { display: flex; flex-wrap: wrap; gap: .3rem 1.25rem; margin-top: .3rem; padding: 0; list-style: none; }
+.excel-porque li span { margin-right: .4rem; font-weight: 650; }
+.excel-porque .sim span { color: var(--bom); } .excel-porque .meio span { color: var(--atencao); } .excel-porque .nao span { color: var(--mau); }
+
+.excel-saida { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.excel-saida fieldset { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; margin: 0; padding: 0; border: 0; }
+.excel-saida legend { padding: 0; font-weight: 600; margin-bottom: .35rem; }
+.excel-saida label { display: inline-flex; align-items: center; gap: .5rem; min-height: 2.25rem; }
+.excel-ligacao { padding: 0; border: 0; background: none; color: inherit; font-weight: 650; text-decoration: underline; }
+.excel-marcada { background: var(--atencao-claro); }
+
+@media (max-width: 60rem) {
+  .excel-dois { grid-template-columns: minmax(0, 1fr); }
+  .excel-grupos { max-height: 15rem; }
+}
+@media (max-width: 40rem) {
+  .excel .app-corpo { padding: .75rem; }
+  .excel .indicadores { grid-template-columns: 1fr 1fr; }
+  .excel .indicadores > div { padding: .6rem .75rem; }
+}
+@media (pointer: coarse) {
+  .excel-lista td .bt, .excel-lista .excel-editar .bt, .excel-saida label, .excel-ligacao, .excel-fichas label { min-height: 2.75rem; }
+  .excel-fichas label { align-items: center; }
+  .excel-fichas label input { margin-top: 0 !important; }
+}
